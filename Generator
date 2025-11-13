@@ -1,0 +1,24 @@
+local autogen = true
+local delayfix = 1.5
+
+task.spawn(function()
+while true do
+if autogen and game.Players.LocalPlayer:WaitForChild("HumanoidRootPart") then
+wait(delayfix)
+for _,v in ipairs(workspace.Map.Ingame.Map.Generators:GetChildren()) do
+if v.Parent.Name == "Generators" and v.Name == "Generator" then
+v.Remotes.RE:FireServer()
+end
+end
+end
+if not autogen and game.Players.LocalPlayer:WaitForChild("HumanoidRootPart") then
+wait(delayfix)
+for _,v in ipairs(workspace.Map.Ingame.Map.Generators:GetChildren()) do
+if v.Parent.Name == "Generators" and v.Name == "Generator" then
+v.Remotes.RE:FireServer()
+end
+end
+end
+wait()
+end
+end)
